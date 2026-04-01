@@ -1,0 +1,16 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1/profile",
+    "headers": {
+      "Authorization": {
+        "matches": "^Bearer\\s+.+\\..+\\..+$"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "bodyFileName": "ok.json"
+  }
+}

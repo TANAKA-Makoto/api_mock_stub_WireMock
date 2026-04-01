@@ -1,0 +1,26 @@
+{
+  "mappings": [
+    {
+      "request": { "method": "POST", "urlPath": "/v1/order" },
+      "scenarioName": "OrderFlow",
+      "requiredScenarioState": "Started",
+      "newScenarioState": "ORDER_CREATED",
+      "response": {
+        "status": 201,
+        "headers": { "Content-Type": "application/json" },
+        "bodyFileName": "step1.json"
+      }
+    },
+    {
+      "request": { "method": "POST", "urlPath": "/v1/order" },
+      "scenarioName": "OrderFlow",
+      "requiredScenarioState": "ORDER_CREATED",
+      "newScenarioState": "ORDER_CONFIRMED",
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "bodyFileName": "step2.json"
+      }
+    }
+  ]
+}

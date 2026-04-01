@@ -1,0 +1,23 @@
+@baseUrl = http://host.docker.internal:8080
+
+### Health check (WireMock default)
+GET {{baseUrl}}/__admin
+
+### Profile without Authorization -> 401
+GET {{baseUrl}}/v1/profile
+
+### Profile with JWT-like Authorization -> 200
+GET {{baseUrl}}/v1/profile
+Authorization: Bearer a.b.c
+
+### Order flow step 1 -> PENDING
+POST {{baseUrl}}/v1/order
+Content-Type: application/json
+
+{}
+
+### Order flow step 2 -> CONFIRMED
+POST {{baseUrl}}/v1/order
+Content-Type: application/json
+
+{}
